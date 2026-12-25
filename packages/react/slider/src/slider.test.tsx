@@ -135,6 +135,21 @@ describe('Slider', () => {
     },
   );
 
+  it('omits its value from form data when disabled', () => {
+    render(
+      <form data-testid="form">
+        <Slider.Root name="price" defaultValue={[20, 80]} disabled>
+          <Slider.Thumb aria-label="Minimum price" />
+          <Slider.Thumb aria-label="Maximum price" />
+        </Slider.Root>
+      </form>,
+    );
+
+    expect(new FormData(screen.getByTestId('form') as HTMLFormElement).getAll('price[]')).toEqual(
+      [],
+    );
+  });
+
   it('keeps fractional bounds for Home, End and large keyboard steps', async () => {
     const user = userEvent.setup();
     render(
